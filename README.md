@@ -1,40 +1,40 @@
-# Git Safe Publish Skill
+# Git 安全发布 Skill
 
-A Codex skill for preparing, committing, pushing, and opening GitHub pull requests without accidentally publishing unrelated changes.
+一个用于安全完成 Git 提交、推送与 GitHub Pull Request 的 Codex Skill。它的目标是：在工作区存在无关修改时，只发布你确认过的内容。
 
-## What it protects
+## 它会保护什么
 
-- Inspects the worktree before staging files.
-- Requires an explicit file scope in a mixed worktree.
-- Never uses blanket staging such as `git add .` or `git add -A`.
-- Requires explicit user approval before push, PR creation, force-push, or branch deletion.
-- Prefers `git revert` for post-push rollback instead of rewriting shared history.
+- 暂存前检查当前工作区的修改情况。
+- 当工作区混有不同任务的修改时，要求明确本次操作包含哪些文件。
+- 不使用 `git add .` 或 `git add -A` 这类全量暂存命令。
+- 推送、创建 PR、强制推送或删除分支前，必须取得用户明确授权。
+- 推送后如需回退，优先使用 `git revert`，避免改写共享的远程历史。
 
-## Typical use cases
+## 适用场景
 
-- Commit only the intended files from a working tree containing unrelated edits.
-- Create a focused feature branch and draft pull request.
-- Publish a local change with clear validation and rollback information.
+- 工作区中有无关改动，只提交本次任务涉及的文件。
+- 创建聚焦的功能分支与草稿 PR。
+- 发布本地修改时，同时保留清晰的检查结果和回退方式。
 
-## Example: mixed worktree
+## 示例：混合工作区
 
-Suppose a repository contains both an intended fix and a personal draft:
+假设仓库中既有待提交的修复，也有个人草稿：
 
 ```text
  M src/payment.py
  M notes/interview-draft.md
 ```
 
-The skill asks the user to confirm `src/payment.py` as the scope, stages only that file, and verifies the staged diff before committing. The draft remains untouched.
+Skill 会要求确认 `src/payment.py` 是否为本次范围，只暂存这个文件，并在提交前检查暂存区内容；个人草稿不会被改动。
 
-## Safety boundaries
+## 安全边界
 
-This skill does not store credentials, infer permission to push, or assume a browser GitHub login also authorizes the GitHub CLI. It reports blocked authentication and provides the smallest safe next step.
+此 Skill 不保存 GitHub 凭据，不会自行假设可以推送，也不会把浏览器登录视为 GitHub CLI 已授权。认证受阻时，它会说明原因，并给出最小、可安全执行的下一步。
 
-## Installation
+## 安装
 
-Copy `SKILL.md` into your Codex skills directory, or install this repository as a local skill package according to your Codex setup.
+将 `SKILL.md` 放入 Codex 的 skills 目录，或按你的 Codex 配置将此仓库作为本地 Skill 包安装。
 
-## License
+## 许可证
 
 MIT
